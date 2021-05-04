@@ -37,7 +37,8 @@ library(readr)
 
 setwd('/Path_to_salmon_output/quants/')
 txdb <- makeTxDbFromGFF("PO1735_Microstegium_vimineum.annotation.gtf")
-tx2gene <- select(txdb, keys = k, keytype = "GENEID", columns = "TXNAME")
+k <- keys(txdb, keytype="TXNAME")
+tx2gene <- select(txdb, k, "GENEID", "TXNAME")
 head(tx2gene)
 ```
 Import the salmon quantification
