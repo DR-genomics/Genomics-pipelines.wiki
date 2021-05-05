@@ -75,7 +75,7 @@ ANN00001                                14.006744
 ANN00002                                 2.780923
 ANN00003                                 4.556543
 ```
-Diff. Expression using DESeq2
+### Diff. Expression using DESeq2
 ```
 BiocManager::install("DESeq2")
 library(DESeq2)
@@ -88,6 +88,7 @@ res <- results(dds)
 summary(res)
 ```
 Plotting
+
 Dispersion plot
 ```
 plotDispEsts(dds, main="Dispersion plot")
@@ -119,8 +120,16 @@ resdata <- merge(as.data.frame(res), as.data.frame(counts(dds, normalized=TRUE))
 names(resdata)[1] <- "Gene"
 head(resdata)
 ```
+Examine plot of p-values, the MA plot and the Volcano Plot:
+MA plot:
+By using DESeq2 builtin function [, it throws: Error in results(object, ...) : unused argument (cex = 1)
+
+
+
 Volcano plot
 ```
 with(res, plot(log2FoldChange, -log10(pvalue), pch=20, main="Volcano plot", xlim=c(-2.5,2)))
 with(subset(res, padj<.05 ), points(log2FoldChange, -log10(pvalue), pch=20, col="red"))
 ```
+
+Annotation
