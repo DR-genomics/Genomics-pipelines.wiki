@@ -79,7 +79,34 @@ Diff. Expression using DESeq2
 ```
 BiocManager::install("DESeq2")
 library(DESeq2)
+```
+Generate result table from DESeq Data set
+```
 dds <- DESeqDataSetFromTximport(txi, samples, ~condition)
 dds <- DESeq(dds)
 res <- results(dds)
+summary(res)
+```
+Plotting
+Dispersion plot
+```
+plotDispEsts(dds, main="Dispersion plot")
+```
+Clustering & heatmaps
+```
+rld <- rlogTransformation(dds)
+library(RColorBrewer)
+library(gplots)
+
+(mycols <- brewer.pal(8, "Dark2")[1:length(unique(samples$condition))])
+sampleDists <- as.matrix(dist(t(assay(rld))))
+heatmap.2(as.matrix(sampleDists), key=F, trace="none",
+          col=colorpanel(100, "black", "white"),
+          ColSideColors=mycols[samples$condition],
+          RowSideColors=mycols[samples$condition],
+          margin=c(10, 10), main="Sample Distance Matrix")
+```
+PCA plot
+```
+DESeq2::plotPCA(rld, intgroup="condition")
 ```
