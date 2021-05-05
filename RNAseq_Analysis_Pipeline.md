@@ -44,8 +44,42 @@ head(tx2gene)
 Import the salmon quantification
 ```
 samples <- read.table("samples.txt", header = TRUE)
-files <- file.path("quant", samples$sample, "quant.sf")
+files <- file.path("quants_Mvim_ref", samples$sample, "quant.sf")
 names(files) <- paste0(samples$sample)
-txi.salmon <- tximport(files, type = "salmon", tx2gene = tx2gene)
+txi <- tximport(files, type = "salmon", tx2gene = tx2gene)
+head(txi$counts)
 ```
+txi object is simply a list of matrices
+```
+names(txi)
+#> [1] "abundance" "counts" "length"
+#> [4] "countsFromAbundance"
 
+txi$counts[1:3,1:3]
+ 1-leaf_Mvim_quant 2-chasmogamous-inflorescence_Mvim_quant
+ANN00001                81                                 382.341
+ANN00002                 2                                  12.000
+ANN00003                 3                                  55.996
+         3-cleistogamous-inflorescence_Mvim_quant
+ANN00001                                  309.002
+ANN00002                                    8.000
+ANN00003                                   32.001
+
+txi$abundance
+  1-leaf_Mvim_quant 2-chasmogamous-inflorescence_Mvim_quant
+ANN00001          5.655971                               16.023565
+ANN00002          1.079559                                3.984520
+ANN00003          0.679264                                7.631967
+         3-cleistogamous-inflorescence_Mvim_quant
+ANN00001                                14.006744
+ANN00002                                 2.780923
+ANN00003                                 4.556543
+```
+Diff. Expression using DESeq2
+```
+BiocManager::install("DESeq2")
+library(DESeq2)
+dds <- DESeqDataSetFromTximport(txi, samples, ~condition)
+dds <- DESeq(dds)
+res <- results(dds)
+```
