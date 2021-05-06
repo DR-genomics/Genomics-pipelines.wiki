@@ -34,8 +34,10 @@ Now, press "ESC" and type :wq (write and quit). From the command prompt, run the
 ```
 qsub blastn.pbs
 ```
-
-
+To check the status of the above job:
+```
+qstat -u <username>
+```
 
 
 
