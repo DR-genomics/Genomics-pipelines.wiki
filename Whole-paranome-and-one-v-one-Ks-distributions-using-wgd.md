@@ -20,6 +20,82 @@ cd /users/dramacha
 singularity exec wgd.simg wgd mcl -s MvimTranscript.fasta,SbiCDS.fasta --mcl --cds --one_v_one -o wgd_blast_MvimSbi_may5 -n 8 -id Mvim,Sbi -e 1e-10
 ```
 
+## Pipeline using the tool "ksrates" - To position WGD events based on speciation events using mixed paralog-ortholog analysis
+### Performed in myco server using docker
+
+Mixed paralog-ortholog analysis on five species - M.vim(focal spp), S.bicolor, C. lacryma-jobi, Z. mays, O.sativa (outgroup)
+Required files: configuration file, protein coding sequences of each spp in fasta format and gene annotation file (gff) for the focal spp. 
+Note: Keep all required files in the working directory. (Here, /path/to/ksrates/Mvim_analysis/)
+Generate configuration file
+```
+docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates generate-config
+```
+In the config file, define the species used in the analysis, their phylogenetic relationships, and fasta file names. Adjust the parameters given in the second section of the config file (if needed)
+```
+[SPECIES]
+focal_species = Mvimineum
+# informal name of the focal species from the input tree
+
+newick_tree = ((((Mvimineum, Sbicolor), Clacryma-jobi), Zmays), Osativa);
+# input phylogenetic tree in newick format; use the informal names
+
+latin_names = Mvimineum: Microstegium vimineum, Sbicolor: Sorghum bicolor, Clacryma-jobi: Coix lacryma-jobi, Zmays: Zea mays, Osativa: Oryza sativa
+# informal names associated to their latin name through a colon and separated by comma
+
+fasta_filenames =  Mvimineum: Mvim.fasta, Sbicolor: Sbi.fasta, Clacryma-jobi: Coix-lacryma.fasta, Zmays: Zmays.fasta, Osativa: oryza.fasta
+gff_filename = Mvim.gff3
+# informal names associated to their filename/path through a colon and separated by comma
+
+peak_database_path = ortholog_peak_db.tsv
+ks_list_database_path = ortholog_ks_list_db.tsv
+# filenames/paths of the ortholog data databases
+
+
+[ANALYSIS SETTING]
+paranome = yes
+collinearity = no
+# analysis type for paralog data; allowed values: 'yes' or 'no'
+
+gff_feature = mrna
+# keyword to parse the sequence type from the gff file (column 3); can be 'gene', 'mrna'...
+
+gff_attribute = id
+# keyword to parse gene id from the gff file (column 9); can be 'id', 'name'...
+
+max_number_outgroups = 4
+# maximum number of outspecies/trios selected to correct each divergent species pair (default: 4)
+
+consensus_mode_for_multiple_outgroups = mean among outgroups
+# allowed values: 'mean among outgroups' or 'best outgroup' (default: 'mean among outgroups')
+[PARAMETERS]
+x_axis_max_limit_paralogs_plot = 2
+# highest value of the x axis in the mixed distribution plot (default: 5)
+
+bin_width_paralogs = 0.1
+# bin width in paralog ks histograms (default: 0.1, ten bins per unit)
+
+y_axis_max_limit_paralogs_plot = None
+# highest value of the y axis in the mixed distribution plot  (default: none)
+
+num_bootstrap_iterations = 200
+# number of bootstrap iterations for ortholog peak estimate
+
+divergence_colors =  Red, MediumBlue, Goldenrod, Crimson, ForestGreen, Gray, SaddleBrown, Black
+# color of the divergence lines drawn in correspondence of the ortholog peaks
+# use color names/codes separated by comma and use at least as many colors as the number of divergence nodes
+
+x_axis_max_limit_orthologs_plots = 2
+# highest value of the x axis in the ortholog distribution plots (default: 5)
+
+bin_width_orthologs = 0.1
+# bin width in ortholog ks histograms (default: 0.1, ten bins per unit)
+
+max_ks_paralogs = 5
+# maximum paralog ks value accepted from ks data table (default: 5)
+
+max_ks_orthologs = 10
+# maximum ortholog ks value accepted from ks data table (default: 10)
+```
 
 
 
