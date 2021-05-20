@@ -1,4 +1,4 @@
-# Whole paranome and one-vs-one ortholog Ks distributions using wgd package & ksrates tool
+# Whole paranome and one-vs-one ortholog Ks distributions using wgd package 
 ## Workflow - Performed in WVU HPC Thornyflat cluster
 
 ### Mvim vs Sbi - all vs all blastp and mcl clustering analysis using wgd mcl command via wgd singularity image
