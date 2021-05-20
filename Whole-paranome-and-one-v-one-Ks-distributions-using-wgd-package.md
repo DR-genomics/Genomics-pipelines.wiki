@@ -1,5 +1,5 @@
-## Pipeline using the tool "ksrates" - To position WGD events based on speciation events using mixed paralog-ortholog analysis
-### Performed in myco server using docker
+## Pipeline using the tool "ksrates" - To position WGD events based on speciation events using mixed paralog-ortholog analysis.
+####Performed in myco server using docker
 
 Mixed paralog-ortholog analysis on five species - M.vim(focal spp), S.bicolor, C. lacryma-jobi, Z. mays, O.sativa (outgroup)
 Required files: configuration file, protein coding sequences of each spp in fasta format and gene annotation file (gff) for the focal spp. 
@@ -78,11 +78,33 @@ Run the initialization script to obtain the ortholog trios for the rate-adjustme
 ```
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates init config_mvim.txt
 ```
+Ortholog trios:
+Node    Focal_Species   Sister_Species  Out_Species
+1       Mvimineum       Sbicolor        Clacryma-jobi
+1       Mvimineum       Sbicolor        Zmays
+1       Mvimineum       Sbicolor        Osativa
+2       Mvimineum       Clacryma-jobi   Zmays
+2       Mvimineum       Clacryma-jobi   Osativa
+3       Mvimineum       Zmays   Osativa
+
+Ortholog pairs:
+Species1        Species2
+Mvimineum       Sbicolor
+Clacryma-jobi   Mvimineum
+Clacryma-jobi   Sbicolor
+Mvimineum       Zmays
+Sbicolor        Zmays
+Mvimineum       Osativa
+Osativa Sbicolor
+Clacryma-jobi   Zmays
+Clacryma-jobi   Osativa
+Osativa Zmays
+
 Wgd paralog Ks analysis: To estimate whole paranome Ks values (paralog_distributions/wgd_Mvimineum/Mvimineum.ks.tsv) and anchor pair Ks values (paralog_distributions/wgd_Mvimineum/Mvimineum.ks_anchors.tsv)
 ```
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates paralogs-ks config_mvim.txt --n-threads 4
 ```
-Wgd ortholog Ks analysis: to estimate ortholog Ks vales for each spp. pairs (rate_adjustment/Mvimineum/ortholog_pairs_Mvimineum.tsv)
+Wgd ortholog Ks analysis: to estimate ortholog Ks vales for each spp. pairs (path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/ortholog_pairs_Mvimineum.tsv)
 ```
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Sbicolor --n-threads 4 &
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Clacryma-jobi --n-threads 4 &
@@ -95,4 +117,28 @@ sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks 
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Sbicolor Osativa --n-threads 4 &
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Osativa Zmays --n-threads 4 &
 ```
+Output files: path/to/ksrates/Mvim_analysis/ortholog_distributions/wgd_Mvimineum_Sbicolor: Files under this directory: Mvimineum_Sbicolor.blast.tsv  Mvimineum_Sbicolor.ks.tsv  Mvimineum_Sbicolor.orthologs.tsv. 
+
+Note: Similar files are generated for each spp. pair.
+
+Estimate the mode and std. deviation for each ortholog ks distribution
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-analysis config_mvim.txt
+```
+Output file: /path/to/ksrates/Mvim_analysis/ortholog_peak_db.tsv
+
+Plot ortholog Ks distributions for each focal spp and its pair (and each of their trios)
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates plot-orthologs config_mvim.txt
+```
+From documentation: The command generates a PDF file for each species pair with the three ortholog KS distributions obtained from each of the species trios the species pair is involved in. Output files: path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/*.pdf
+
+Perform rate adjustment, plot adjusted mixed-paralog-ortholog Ks graph, plot tree, and paralogs-analyses
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-adjustment config_mvim.txt
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates
+```
+
+
 
