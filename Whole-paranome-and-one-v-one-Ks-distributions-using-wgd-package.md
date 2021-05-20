@@ -136,9 +136,16 @@ From documentation: The command generates a PDF file for each species pair with 
 Perform rate adjustment, plot adjusted mixed-paralog-ortholog Ks graph, plot tree, and paralogs-analyses
 ```
 sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-adjustment config_mvim.txt
-sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates
-sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates plot-paralogs config_mvim.txt
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates plot-tree config_mvim.txt
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates paralogs-analyses config_mvim.txt
 ```
+Output files: path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/adjustment_table_Mvimineum.tsv
+path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/mixed_Mvimineum_adjusted.pdf
+path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/tree_Mvimineum_distances.pdf
+path/to/ksrates/Mvim_analysis/rate_adjustment/Mvimineum/mixed_Mvimineum_anchor_clusters.pdf **=> Contains two WGD peaks = recent focal spp. specific and shared older peak
+
+Notes: Refer documentation to perform analysis if the parameter collinearity=no is chosen in the config file
 
 
 
