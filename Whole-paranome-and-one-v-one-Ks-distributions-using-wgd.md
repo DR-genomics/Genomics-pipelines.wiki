@@ -28,7 +28,7 @@ Required files: configuration file, protein coding sequences of each spp in fast
 Note: Keep all required files in the working directory. (Here, /path/to/ksrates/Mvim_analysis/)
 Generate configuration file
 ```
-docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates generate-config
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates generate-config
 ```
 In the config file, define the species used in the analysis, their phylogenetic relationships, and fasta file names. Adjust the parameters given in the second section of the config file (if needed)
 ```
@@ -53,7 +53,7 @@ ks_list_database_path = ortholog_ks_list_db.tsv
 
 [ANALYSIS SETTING]
 paranome = yes
-collinearity = no
+collinearity = yes
 # analysis type for paralog data; allowed values: 'yes' or 'no'
 
 gff_feature = mrna
@@ -96,6 +96,25 @@ max_ks_paralogs = 5
 max_ks_orthologs = 10
 # maximum ortholog ks value accepted from ks data table (default: 10)
 ```
-
-
+Run the initialization script to obtain the ortholog trios for the rate-adjustment (rate_adjustment/Mvimineum/ortholog_trios_Mvim.tsv) and to extract the species pairs to be run through the wgd ortholog KS analysis (rate_adjustment/Mvimineum/ortholog_pairs_Mvim.txt):
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates init config_mvim.txt
+```
+Wgd paralog Ks analysis: To estimate whole paranome Ks values (paralog_distributions/wgd_Mvimineum/Mvimineum.ks.tsv) and anchor pair Ks values (paralog_distributions/wgd_Mvimineum/Mvimineum.ks_anchors.tsv)
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates paralogs-ks config_mvim.txt --n-threads 4
+```
+Wgd ortholog Ks analysis: to estimate ortholog Ks vales for each spp. pairs (rate_adjustment/Mvimineum/ortholog_pairs_Mvimineum.tsv)
+```
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Sbicolor --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Clacryma-jobi --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Osativa --n-threads 2
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Mvimineum Zmays --n-threads 2 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Clacryma-jobi Sbicolor --n-threads 2 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Clacryma-jobi Zmays --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Clacryma-jobi Osativa --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Sbicolor Zmays --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Sbicolor Osativa --n-threads 4 &
+sudo docker run --rm -v $PWD:/temp -w /temp vibpsb/ksrates ksrates orthologs-ks config_mvim.txt Osativa Zmays --n-threads 4 &
+```
 
