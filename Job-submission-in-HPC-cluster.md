@@ -10,7 +10,7 @@ Login to your account in the cluster using: ssh -X username@ssh.wvu.edu followed
 To perform a simple blastn analysis, open a new text file using any text editor in home directory (~/): 
 
 ```
-vi blastn.qsub
+vi blastn.pbs
 ```
 Press "i" to get into insert mode. Copy and paste the below script in the text file. 
 ```
