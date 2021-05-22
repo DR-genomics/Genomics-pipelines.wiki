@@ -16,15 +16,14 @@ Press "i" to get into insert mode. Copy and paste the below script in the text f
 ```
 #!/bin/sh
 
-#PBS -N JOB
-#PBS -l nodes=1:ppn=4
-#PBS -l walltime=20:00:00
-#PBS -m ae
-##PBS -q standby
-#PBS -q cfb0001
+#PBS -N JOB_Blast            #### job name
+#PBS -l nodes=1:ppn=4        #### specify no. of nodes and processors required  
+#PBS -l walltime=20:00:00    #### maximum limit for walltime
+#PBS -m ae                   #### -m Email options; a => email sent when job is aborted; e => email sent when job ends
+#PBS -q cfb0001              #### Queue name
 
-module load singularity/3.7.0
-module load lang/python/cpython_3.8.6_gcc93
+module load singularity/3.7.0     #### Load singularity container to access all bioinformatic software installed within it. 
+module load lang/python/cpython_3.8.6_gcc93   #### Load python
 
 cd /users/dramacha
 
