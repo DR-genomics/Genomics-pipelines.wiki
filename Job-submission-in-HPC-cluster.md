@@ -27,7 +27,9 @@ module load lang/python/cpython_3.8.6_gcc93   #### Load python
 
 cd /users/dramacha
 
-singularity exec /shared/containers/Bioinformatics_2021.sif blastn -query SbiCDS.fasta -db SbiCDS.fasta -evalue 1e-10 -outfmt 6 -perc_identity 80.0 -out SbiCDS.aba.blast
+##### To use BLAST installed within the singularity container "Bioinformatics_2021.sif", execute the container (singularity exec <container name>) first before running blast command. 
+
+singularity exec /shared/containers/Bioinformatics_2021.sif blastn -query SbiCDS.fasta -db SbiCDS.fasta -evalue 1e-10 -outfmt 6 -perc_identity 80.0 -out SbiCDS.aba.blast 
 ```
 Now, press "ESC" and type :wq (write and quit). From the command prompt, run the blastn job by typing:
 ```
