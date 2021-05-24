@@ -31,11 +31,11 @@ cd /users/dramacha
 
 singularity exec /shared/containers/Bioinformatics_2021.sif blastn -query SbiCDS.fasta -db SbiCDS.fasta -evalue 1e-10 -outfmt 6 -perc_identity 80.0 -out SbiCDS.aba.blast 
 ```
-Now, press "ESC" and type :wq (write and quit). From the command prompt, run the blastn job by typing:
+Now, press "ESC" and type :wq (write and quit). From the command prompt, submit the blastn job by typing:
 ```
 qsub blastn.pbs
 ```
-To check the status of the above job:
+A job ID will be assigned after job submission. To check the status of the above job:
 ```
 qstat -u <username>
 ```
