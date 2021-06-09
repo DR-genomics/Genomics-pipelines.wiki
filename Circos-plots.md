@@ -45,7 +45,7 @@ chr     -       Scaffold_21     chr21   0       32181152        black
 chr     -       Scaffold_22     chr22   0       31503307        black
 chr     -       Scaffold_23     chr23   0       20982032        black
 ```
-Create a configuration file as below - to display gene densities along each chromosome in histogram
+Create a configuration file as below - to display gene and LTR-RT densities along each chromosome in histogram
 ```
 karyotype = karyotype.js.new.txt
 <ideogram>
