@@ -1,4 +1,5 @@
-Inter-chromosomal synteny through MCScanX: [Refer: http://crop.ahau.edu.cn/__local/D/8C/29/D8DC9C2A5658EE4DAAAB8612237_4091ADEC_7756.pdf?e=.pdf]
+## # Inter-chromosomal synteny through MCScanX: 
+[Refer: http://crop.ahau.edu.cn/__local/D/8C/29/D8DC9C2A5658EE4DAAAB8612237_4091ADEC_7756.pdf?e=.pdf]
 
 1. Blastp - Mvim protein sequences (self)
 2. For MCScanX to work right, filter the blast hits around 5 hits per query sequence. For some reason, -max_target_seqs option with blastp didn't work right as I got output with >25 hits per query sequence. Hence, using awk filterd the hits to use as input for MCScanx
@@ -44,5 +45,8 @@ Format circle.ctl as follows
 800     //plot width and height (in pixels)
 Mv1,Mv2,Mv3,Mv4,Mv5,Mv6,Mv7,Mv8,Mv9,Mv10,Mv11,Mv12,Mv13,Mv14,Mv15,Mv16,Mv17,Mv18,Mv19,Mv20,Mv21,Mv22,Mv23       //chromosomes in the circle
 ```
-
-
+calculate the Ka & Ks value of each collinear gene pair shown in the MCScanX
+output (.collinearity file). Clustalw and Bio-perl are needed for executing this program
+```
+sed 's/-RA$//g' /data/dhanu/JS_assembly_files/RNA-seq_annotation/PO1735_Microstegium_vimineum.protein.fasta > ../Mvim.cds
+perl add_ka_and_ks_to_collinearity.pl -i ../Mvim2.collinearity -d ../Mvim.cds -o Mvim2.collinearity.kaks
