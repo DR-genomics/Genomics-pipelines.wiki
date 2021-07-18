@@ -2,7 +2,7 @@
 [Refer: http://crop.ahau.edu.cn/__local/D/8C/29/D8DC9C2A5658EE4DAAAB8612237_4091ADEC_7756.pdf?e=.pdf]
 
 1. Blastp - Mvim protein sequences (self)
-2. For MCScanX to work right, filter the blast hits around 5 hits per query sequence. For some reason, -max_target_seqs option with blastp didn't work right as I got output with >25 hits per query sequence. Hence, using awk filterd the hits to use as input for MCScanx
+2. For MCScanX to work right, filter the blast hits around 5 hits per query sequence. For some reason, -max_target_seqs option with blastp didn't work right for me, as I got output with >25 hits per query sequence with this option on. Hence, filtered the hits (via awk) to use as input for MCScanx.
 ```
 awk '{if($3>=50) print}' Mvim/Mvim.blastp > Mvim/Mvim1.blastp #Filtered blast hits >=50% ID
 
