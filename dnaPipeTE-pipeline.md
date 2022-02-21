@@ -15,7 +15,7 @@ This step requires approximately 20 minutes to complete. However, it is only req
 
 2- Inside dnapipete directory, create a file that will contain the commands for the run. For example:
 ```
-touch dnaPipeTE_cmd.sh
+touch dnaPipeTE_cmds.sh
 ```
 With the text editor of your choice, edit dnaPipeTE_cmd.sh with the commands for dnaPipeTE. For example: Ran the analysis for 5 samples with 2 iterations
 ```
