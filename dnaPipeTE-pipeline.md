@@ -46,3 +46,19 @@ module load singularity/3.7.0
 singularity exec --bind /scratch/dramacha/dnaPipeTE:/mnt /scratch/dramacha/dnaPipeTE/dnapipete.img bash /mnt/dnapipete_cmds.sh
 ```
 Note that --bind is the command that indicates where the data are located outside the container. In this example, /scratch/dramacha/dnaPipeTE . This directory will also be where the output folder will be created. 
+
+Add sample name suffix to fasta headers in Trinity.fasta contigs for each sample and concatenate all into one large fasta file. 
+```
+perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-1/Trinity.fasta > dnapipeTE_JSPoadb_sample-1/Trinity_renamed.fasta
+perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-3/Trinity.fasta > dnapipeTE_JSPoadb_sample-3/Trinity_renamed.fasta
+perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-5/Trinity.fasta > dnapipeTE_JSPoadb_sample-5/Trinity_renamed.fasta
+....
+
+cat dnapipeTE_JSPoadb_sample-*/Trinity_renamed.fasta > s1_s3_s5_s11_s16_Trinity.fasta
+```
+Run cd-hit on combined contig file to cluster sequences into groups and extract 1 representative for each group to estimate TE copy number
+```
+/scratch/dramacha/cd-hit-v4.8.1-2019-0228/cd-hit-est -i /scratch/dramacha/dnaPipeTE/s1_s3_s5_s11_s16_Trinity.fasta -o s1_s3_s5_s11_s16_Trinity_cdhit.fa -aS 0.8 -c 0.8 -G 0 -g 1 -d 0
+```
+
+```
