@@ -13,7 +13,7 @@ singularity pull --name dnapipete.img docker://clemgoub/dnapipete:latest
 ```
 This step requires approximately 20 minutes to complete. However, it is only required once for installation.
 
-2- Inside dnapipete directory, create a file that will contain the commands for the run. For example:
+2- Inside dnapipete directory, create a new file to enter commands for the run. For example:
 ```
 touch dnaPipeTE_cmds.sh
 ```
