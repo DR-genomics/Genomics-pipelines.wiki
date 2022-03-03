@@ -49,9 +49,9 @@ Note that --bind is the command that indicates where the data are located outsid
 
 Add sample name suffix to fasta headers in Trinity.fasta contigs for each sample and concatenate all into one large fasta file. 
 ```
-perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-1/Trinity.fasta > dnapipeTE_JSPoadb_sample-1/Trinity_renamed.fasta
-perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-3/Trinity.fasta > dnapipeTE_JSPoadb_sample-3/Trinity_renamed.fasta
-perl -p -e 's/^(>.*)$/$1-s16/g' dnapipeTE_JSPoadb_sample-5/Trinity.fasta > dnapipeTE_JSPoadb_sample-5/Trinity_renamed.fasta
+perl -p -e 's/^(>.*)$/$1-s1/g' dnapipeTE_JSPoadb_sample-1/Trinity.fasta > dnapipeTE_JSPoadb_sample-1/Trinity_renamed.fasta
+perl -p -e 's/^(>.*)$/$1-s3/g' dnapipeTE_JSPoadb_sample-3/Trinity.fasta > dnapipeTE_JSPoadb_sample-3/Trinity_renamed.fasta
+perl -p -e 's/^(>.*)$/$1-s5/g' dnapipeTE_JSPoadb_sample-5/Trinity.fasta > dnapipeTE_JSPoadb_sample-5/Trinity_renamed.fasta
 ....
 
 cat dnapipeTE_JSPoadb_sample-*/Trinity_renamed.fasta > s1_s3_s5_s11_s16_Trinity.fasta
@@ -61,4 +61,44 @@ Run cd-hit on combined contig file to cluster sequences into groups and extract 
 /scratch/dramacha/cd-hit-v4.8.1-2019-0228/cd-hit-est -i /scratch/dramacha/dnaPipeTE/s1_s3_s5_s11_s16_Trinity.fasta -o s1_s3_s5_s11_s16_Trinity_cdhit.fa -aS 0.8 -c 0.8 -G 0 -g 1 -d 0
 ```
 
+Cd-Hit produces two files - fasta file with a representative sequence for each cluster, and a .clstr file with information of all sequence IDs present in each cluster. To estimate TE copy number, we need to convert the .clstr file to a column separated file using the CD-hit utility script "clstr2txt.pl"
 ```
+perl clstr2txt.pl s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr > s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr.list
+```
+Reformat "reads_per_component_and_annotation" file for each sample as follows to extract the read count info for each contig/sequence to estimate TE copy number. First, convert space separated "reads_per_component_and_annotation" file to tab delimited file
+```
+sed -i 's/ /\t/g' dnapipeTE_JSPoadb_sample-1/reads_per_component_and_annotation
+sed -i 's/ /\t/g' dnapipeTE_JSPoadb_sample-3/reads_per_component_and_annotation
+....
+sed -i 's/ /\t/g' dnapipeTE_JSPoadb_sample-16/reads_per_component_and_annotation
+```
+Now, add a suffix "s1" or "s3" or "s5" string at the end of contig names in the second column of each sample'sreads_per_component_and_annotation file   respectively.
+```
+awk 'BEGIN{FS=OFS=" "}{$3=$3"-s1"}1' ../dnaPipeTE/dnapipeTE_sample-1/reads_per_component_and_annotation > ../dnaPipeTE/dnapipeTE_sample-1/reads_per_component_and_annotation-s1
+awk 'BEGIN{FS=OFS=" "}{$3=$3"-s3"}1' ../dnaPipeTE/dnapipeTE_sample-1/reads_per_component_and_annotation > ../dnaPipeTE/dnapipeTE_sample-3/reads_per_component_and_annotation-s3
+...
+awk 'BEGIN{FS=OFS=" "}{$3=$3"-s16"}1' ../dnaPipeTE/dnapipeTE_sample-1/reads_per_component_and_annotation > ../dnaPipeTE/dnapipeTE_sample-16/reads_per_component_and_annotation-s16
+```
+Concatenate all reformated reads_per_component_and_annotation file into 1 file
+```
+cat dnapipeTE_sample-*/reads_per_component_and_annotation-s* > s1_s3_s5_s11_s16_reads_per_annotation
+```
+Compare CD-hit clstr.list file to the above concatenated reads_per_component_and_annotation file, and add read count info as a last column in .clstr.list file by matching the contig names in both the files
+```
+awk 'NR==FNR{a[$3]=$1;next}a[$1]{print $0"\t"a[$1]}' s1_s3_s5_s11_s16_reads_per_annotation ../cd-hit-v4.8.1-2019-0228/s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr.list > readcounts
+awk 'NR==FNR{a[$3]=$5;next}a[$1]{print $0"\t"a[$1]}' s1_s3_s5_reads_per_annotation ../cd-hit-v4.8.1-2019-0228/s1_s3_s5_Trinity_cdhit.fa.clstr.list > superfamily
+awk 'NR==FNR{a[$3]=$6;next}a[$1]{print $0"\t"a[$1]}' s1_s3_s5_reads_per_annotation ../cd-hit-v4.8.1-2019-0228/s1_s3_s5_Trinity_cdhit.fa.clstr.list > subfamily
+paste <(awk '{print $0}' readcounts) <(awk '{print $8}' superfamily) <(awk '{print $8}' subfamily)  readcounts superfamily superfamily > s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr.list.readcounts.family
+
+Remote copy the above file to local desktop, to estiamte TE copy number using excel
+scp s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr.list.readcounts.family username@remote.address.edu:~/
+In local desktop, download the file from remote server
+scp username@remote.address.edu:~/s1_s3_s5_s11_s16_Trinity_cdhit.fa.clstr.list.readcounts.family /path/to/Desktop/test/
+
+grep -c ">" dnapipeTE_JSPoadb_sample-1/renamed.blasting_reads.fasta #Make note of total number of reads for each sample
+...
+grep -c ">" dnapipeTE_JSPoadb_sample-16/renamed.blasting_reads.fasta
+```
+st
+
+
