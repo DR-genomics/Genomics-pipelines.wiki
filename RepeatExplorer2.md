@@ -19,7 +19,6 @@ cd /scratch/dramacha/RepeatExplorer2_Analysis/invasive
 
 ##################### Read pre-processing ############################
 #Remember to quality-trim reads first (remove reads with Phred score <10) and remove adapters. From that, we can move right on to our pre-processing.
-
 #Remove reads below 100bp and trim the remainder to 100bp
 #for f in *R1_001_Tpaired.fastq;
 #do (trimmomatic-0.36.jar PE -phred33 $f ${f/R1_001_Tpaired.fastq}R2_001_Tpaired.fastq ${f/R1_001_Tpaired.fastq}R1_001_TFpaired.fastq ${f/R1_001_Tpaired.fastq}R1_001_TFunpaired.fastq ${f/R1_001_Tpaired.fastq}R2_001_TFpaired.fastq ${f/R1_001_Tpaired.fastq}R2_001_TFunpaired.fastq MINLEN:100 CROP:100 -threads 12);
@@ -30,9 +29,6 @@ cd /scratch/dramacha/RepeatExplorer2_Analysis/invasive
 for f in *trimmed_*.fastq;
 do (echo $f >> readcounts_GS.txt | awk '{s++}END{print s/4}' $f >> readcounts_GS.txt);
 done
-
-
-
 ##################### READ SAMPLING ############################
  for filename in *_R1.fastq; do   dir="/scratch/dramacha/RepeatExplorer2_Analysis/";   base=$(basename $filename "_R1.fastq");   echo ${base};    seqtk sample -s100 ${base}_R1.fastq 1111867 > ${base}_sub_R1.fastq; seqtk sample -s100 ${base}_R2.fastq 1111867 > ${base}_sub_R2.fastq;  done ##No. of reads need to sample 1% of the Mv.genome=({1118666032*0.01}/100)
 
