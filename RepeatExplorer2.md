@@ -51,8 +51,10 @@ do
 singularity exec /shared/containers/repex_tarean.sif seqclust -p $f -l $f.log -m 0.05 -o 55 -v ./${f/sub_paired.fasta}_RE2 -tax VIRIDIPLANTAE3.0 -d /scratch/dramacha/JS_repeatdb/Jstilt_Poaceae_TEdb_Rbase_format_SL.fa JS_poaceae_TEdb
 done
 ```
->>For 1 sample, it is taking approx 7 hours to complete the run. I see there is improvement in annotation for the sample when compared to previous run with 100,000 PE reads and default database. So, clearly using spp. specific database and adding more reads improves the run. 
->>Repeat diversity between CHN-Hubei and CHN-Jiangxi (1M reads and JS-Poaceae db)
-[Rplots_CHN-1M 2.pdf](https://github.com/DR-genomics/Genomics-pipelines/files/8413266/Rplots_CHN-1M.2.pdf)
-[Rplots_CHN-1M 3.pdf](https://github.com/DR-genomics/Genomics-pipelines/files/8413267/Rplots_CHN-1M.3.pdf)
+### For 1 sample, it is taking approx 7 hours to complete the run. I see there is improvement in annotation for the sample when compared to previous run with 100,000 PE reads and default database. So, clearly using spp. specific database and adding more reads improves the run. 
 
+### Repeat diversity between CHN-Hubei and CHN-Jiangxi (1M reads and JS-Poaceae db). Large variation in repeat content between native samples from china. 
+![Rplots_CHN-1M-Hubei-Jiangxi](https://user-images.githubusercontent.com/35180863/161636851-0b84825d-8944-43fb-95ed-0e05bc99d77b.jpg)
+
+>>>Individual runs crashed - due to storage issues. 
+### Running comparative clustering analysis (32 invasive + 16 US samples - 500K PE reads against JS_Poaceae repeat db) => currently in queue mode in our research queue. Hopefully it kick start at least after 4 hours. 
