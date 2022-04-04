@@ -52,3 +52,7 @@ singularity exec /shared/containers/repex_tarean.sif seqclust -p $f -l $f.log -m
 done
 ```
 >>For 1 sample, it is taking approx 7 hours to complete the run. I see there is improvement in annotation for the sample when compared to previous run with 100,000 PE reads and default database. So, clearly using spp. specific database and adding more reads improves the run. 
+>>Repeat diversity between CHN-Hubei and CHN-Jiangxi (1M reads and JS-Poaceae db)
+[Rplots_CHN-1M 2.pdf](https://github.com/DR-genomics/Genomics-pipelines/files/8413266/Rplots_CHN-1M.2.pdf)
+[Rplots_CHN-1M 3.pdf](https://github.com/DR-genomics/Genomics-pipelines/files/8413267/Rplots_CHN-1M.3.pdf)
+
