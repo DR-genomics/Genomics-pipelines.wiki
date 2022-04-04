@@ -53,9 +53,7 @@ done
 ```
 For 1 sample, it is taking approx 7 hours to complete the run. I see there is improvement in annotation for the sample when compared to previous run with 100,000 PE reads and default database. So, clearly using spp. specific database and adding more reads improves the run. 
 
-Repeat diversity between CHN-Hubei and CHN-Jiangxi (1M reads and JS-Poaceae db). Large variation in repeat content between native samples from china. 
-![Rplots_CHN-1M-Hubei-Jiangxi](https://user-images.githubusercontent.com/35180863/161636851-0b84825d-8944-43f issues. 
-b-95ed-0e05bc99d77b.jpg)
+Based on initial run, large variation in repeat content is observed between CHN-Hubei and CHN-Jiangxi. 
 
 >>>NOTE: Individual runs crashed (32 Inv + 16 native) - due to storage issues. 
 
