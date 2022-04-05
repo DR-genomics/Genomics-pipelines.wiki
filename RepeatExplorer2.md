@@ -59,5 +59,9 @@ Based on initial run, large variation in repeat content is observed between CHN-
 
 ###Comparative analysis
 4/4/22 Running comparative clustering analysis (32 invasive + 16 US samples - 500K PE reads against JS_Poaceae repeat db) => currently in queue mode in our research queue. Hopefully it kick start at least after 4 hours. 
+```
+singularity exec /shared/containers/repex_tarean.sif seqclust -p JS_native_invasive_PE.fasta -l JS_native_invasive_PE.log -m 0.05 -o 55 -v JS_native_invasive_PE__RE2 -tax VIRIDIPLANTAE3.0 --prefix_length 10 -d /scratch/dramacha/JS_repeatdb/Jstilt_Poaceae_TEdb_Rbase_format_SL.fa JS_poaceae_TEdb
+```
+Note: Refer the full script for the prep work for comparative analysis: /scratch/dramacha/RepeatExplorer2_Analysis/RE2_comparative_clustering_JS.sh
 4/4/22 The job was in research queue for more than 8 hours. So killed it and running it one of the community nodes. Status - Running
 4/5/22 Status - running. clustering is in progress. Noticed that one of the sample (Wisconsin) didn't have the read prefix, usually added to identify samples when running on comparative mode. 
