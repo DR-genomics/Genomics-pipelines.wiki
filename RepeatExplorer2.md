@@ -58,4 +58,6 @@ Based on initial run, large variation in repeat content is observed between CHN-
 >>>NOTE: Individual runs crashed (32 Inv + 16 native) - due to storage issues. 
 
 ###Comparative analysis
-Running comparative clustering analysis (32 invasive + 16 US samples - 500K PE reads against JS_Poaceae repeat db) => currently in queue mode in our research queue. Hopefully it kick start at least after 4 hours. 
+4/4/22 Running comparative clustering analysis (32 invasive + 16 US samples - 500K PE reads against JS_Poaceae repeat db) => currently in queue mode in our research queue. Hopefully it kick start at least after 4 hours. 
+4/4/22 The job was in research queue for more than 8 hours. So killed it and running it one of the community nodes. Status - Running
+4/5/22 Status - running. clustering is in progress. Noticed that one of the sample (Wisconsin) didn't have the read prefix, usually added to identify samples when running on comparative mode. 
