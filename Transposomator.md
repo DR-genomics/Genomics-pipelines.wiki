@@ -16,7 +16,8 @@ Date: May 3 2022
 Rerun with 1M reads and 3 reps	nohup /usr/local/src/Transposomator/TransposomatorV02_1.sh -i input.tab -T 16 -I 90 -c 55 -k 1000000 -e 0.00001 -r 3 -f /data/dhanu/Mvim_genome_skim/trial/M_vimineum_plastome.fasta &			
 Job ID 21268	Run speed: mgblast for 1 rep for 1M reads from 1 sample - ~1 hour and it might take forever to finish the next steps for 1 rep. So killed it			
 				
-Rerun with 100K reads and 3 reps	nohup /usr/local/src/Transposomator/TransposomatorV02_1.sh -i input.tab -T 16 -I 90 -c 55 -k 100000 -e 0.00001 -r 3 -f /data/dhanu/Mvim_genome_skim/trial/M_vimineum_plastome.fasta &			
+Rerun with 100K reads and 3 reps	
+nohup /usr/local/src/Transposomator/TransposomatorV02_1.sh -i input.tab -T 16 -I 90 -c 55 -k 100000 -e 0.00001 -r 3 -f /data/dhanu/Mvim_genome_skim/trial/M_vimineum_plastome.fasta &			
 Job ID 25533	Killed it again! As the clustering results for the 1st sample = error prone. Each rep. run didn't complete successfully. Had errors, saying too many files open, which is a system error according to the author. So rerunning it again.			
 				
 Date: May 4 2022				
