@@ -81,7 +81,8 @@ paste <(seqkit fx2tab out.Poa.fa | cut -f 1,2 ) ../repeat_db/Poaceae.info  |   a
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}'  out.Mvim.fa > tmp &&mv tmp out.Mvim.fa				
  cat out.Mvim.id | sed 's/.*\///g; s/.*#//g' | awk '{print $1"@Micorstegium_vimineum"}' > out.Mvim.info				
  paste <(seqkit fx2tab out.Mvim.fa | cut -f 1,2 ) out.Mvim.info  |   awk '{print $1"@"$3"\t"$2}'  |  seqkit tab2fx -w 0 | sed 's/@/    /g' > tmp && mv tmp out.Mvim.fa				
- cat Jstilt.ref.unknown.renamed.fa out.Mvim.fa out.Poa.fa > ../repeat_db/Jstilt.ref.unknown.reannotated.Poa_Rbase_format.fa```
+ cat Jstilt.ref.unknown.renamed.fa out.Mvim.fa out.Poa.fa > ../repeat_db/Jstilt.ref.unknown.reannotated.Poa_Rbase_format.fa
+```
 Moved all intermediate files used for creating the ./repeat_db/Jstilt.ref.unknown.reannotated.Poa_Rbase_format.fa file to ../repeat_db/Jstilt_Poa_tedb_transposomeformat_creation				
 Still didn't work with transposome. So used transposome inhouse perl script format_database.pl to create one. 				
 It needed a fasta file with only seq.name. So first created that by deleting other info from prev. created db. And it req genus and spp name. Since the prev db contained poaceae seq's as well, I had to format the db separately for JS, and other poaceae sequences. Oh.. man! this was boring to repeat the same stuff again n agaun for all spp in the db. Any how, finally I concatenated all into one. Intermediate files are in ../repeat_db/Jstilt_Poa_tedb_transposomeformat_creation and ../repeat_db/Jstilt_Poa_tedb_transposomeformat_creation/working_dir/				
