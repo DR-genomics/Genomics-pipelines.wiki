@@ -1,6 +1,6 @@
 ## Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
 ###  Illumina Short read data
-Illumina data are in a format called FASTQ
+1. Illumina data are in a format called FASTQ
 
 [Illumina's explanation of FASTQ format](https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html)
 
@@ -25,9 +25,32 @@ Notice the 6-letter barcode, unique to each sequencing library, in the @ and + h
 
 [PHRED quality scores are on a log scale](https://gatk.broadinstitute.org/hc/en-us/articles/360035531872-Phred-scaled-quality-scores)
 
-### Assessing data quality with FastQC
-Try to install FastQC software locally on your desktop: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+### 2. Assessing data quality with FastQC
+Install FastQC software locally on your desktop: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 1. Login to amazon instance and go to your home directory
-2. Change directory to GenomeAssembly_jun24data
-3.
-2. 
+2. Change directory to GenomeAssembly_jun24data: ``` cd GenomeAssembly_jun24data```
+3. List files using ls command. ```ls -lh``` You should see X number of raw fastq paired end sequencing files and other details regarding the files. 
+4. Assess data quality using the tool fastqc. Use wildcard to assess all fastq files in the current directory. But, DON'T do this for lots of files!!!
+   ```fastqc *.fastq ```
+5. You should see something similar to below. 
+```
+Started analysis of JPN-Kagoshima_500k_R1.fastq
+Approx 5% complete for JPN-Kagoshima_500k_R1.fastq
+Approx 10% Started analysis of JPN-Kagoshima_500k_R1.fastq
+```
+### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file) 
+### To run fastqc for multiple files in the same directory, you can use for loop as below. 
+```
+### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
+mkdir ~/GenomeAssembly_jun24data/fastqc_output
+
+### use an alias to identify the output dir
+output=~/GenomeAssembly_jun24data/fastqc_output
+
+### run the loop
+for file in ~/GenomeAssembly_jun24data/*.fastq
+do
+fastqc -f fastq -o ${output} ${file}
+done
+```
+   
