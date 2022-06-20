@@ -30,8 +30,9 @@ Install FastQC software locally on your desktop: https://www.bioinformatics.babr
 1. Login to amazon instance and go to your home directory
 2. Change directory to GenomeAssembly_jun24data: ``` cd GenomeAssembly_jun24data```
 3. List files using ls command. ```ls -lh``` You should see X number of raw fastq paired end sequencing files and other details regarding the files. 
-4. Assess data quality using the tool fastqc. Use wildcard to assess all fastq files in the current directory. But, DON'T do this for lots of files!!!
-   ```fastqc *.fastq ```
+4. Assess data quality using the tool fastqc. Use wildcard to assess all fastq files in the current directory.```fastqc *.fastq ```
+ But, DON'T do this for lots of files!!!
+   
 5. You should see something similar to below. 
 ```
 Started analysis of JPN-Kagoshima_500k_R1.fastq
