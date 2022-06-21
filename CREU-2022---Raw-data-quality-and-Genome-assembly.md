@@ -46,6 +46,8 @@ xdg-open JPN-Kagoshima_500k_R1_fastqc.html
 xdg-open opens a file or URL in the user's preferred application. 
 
 ### To run fastqc for multiple files in the same directory, you can use for loop as below. 
+First, open a new text file using ```nano for_loop_fastqc.sh```
+In the newly created text file, copy paste the below script and save it using ```Ctrl X -> Y (yes)```
 ```
 ### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
 mkdir ~/GenomeAssembly_jun24data/fastqc_output
@@ -59,8 +61,8 @@ do
 fastqc -f fastq -o ${output} ${file}
 done
 ```
-### Quality and adapter trimming/filtering with bbduk
- BBDUK
+### 3. Quality and adapter trimming/filtering with bbduk
+BBDUK
 Running bbduk
 ```
 ### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
@@ -69,11 +71,10 @@ bbduk.sh in=reads_R1.fq in2=reads_R2.fq  out=clean_R1.fq out2=clean_R2.fq ref=ad
 ### This is fine for one pair of reads, but what if you want to trim/filter an entire directory of reads? 
 ### Use a FOR Loop!
 
-for i in `ls -1 *_1.fastq | sed 's/_1.fastq//'`
-do
-bbduk.sh -Xmx1g in1=$i\_R1.fastq in2=$i\_R2.fastq out1=$i\_clean_R1.fastq out2=$i\_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
+do 
+   /usr/local/src/bbmap/bbduk.sh -Xmx1g in1=$i\R1.fastq in2=$i\R2.fastq out1=$i\clean_R1.fastq out2=$i\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
 done
-
 
 ### Move the cleaned reads to a new dir
 mkdir clean_output
