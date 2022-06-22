@@ -43,10 +43,11 @@ Running bbduk
 ```
 ### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
 bbduk.sh in=reads_R1.fq in2=reads_R2.fq  out=clean_R1.fq out2=clean_R2.fq ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo
+```
 
 ### This is fine for one pair of reads, but what if you want to trim/filter an entire directory of reads? 
 ### Use a FOR Loop!
-
+```
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
    bbduk.sh -Xmx1g in1=$i\R1.fastq in2=$i\R2.fastq out1=$i\clean_R1.fastq out2=$i\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
