@@ -1,31 +1,5 @@
 ## Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
-###  Illumina Short read data
-1. Illumina data are in a format called FASTQ
-
-[Illumina's explanation of FASTQ format](https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html)
-
-The file extension is typically '.fastq' or 'fq'. General FASTQ format:
-```
-@HWI-EAS209_0006_FC706VJ:5:58:5894:21141#ATCACG/1
-TTAATTGGTAAATAAATCTCCTAATAGCTTAGATNTTACCTTNNNNNNNNNNTAGTTTCTTGAGATTTGTTGGGGGAGACATTTTTGTGATTGCCTTGAT
-+HWI-EAS209_0006_FC706VJ:5:58:5894:21141#ATCACG/1
-efcfffffcfeefffcffffffddf`feed]`]_Ba_^__[YBBBBBBBBBBRTT\]][]dddd`ddd^dddadd^BBBBBBBBBBBBBBBBBBBBBBBB
-```
-[From Wikipedia](https://en.wikipedia.org/wiki/FASTQ_format):
-
-Line 1: begins with a '@' character and is followed by a sequence identifier and an optional description (like a FASTA title line).
-
-Line 2: raw sequence data. 
-
-Line 3: begins with a '+' character and is optionally followed by the same sequence identifier (and any description) again.
-
-Line 4 encodes the quality values for the sequence in Line 2, and must contain the same number of symbols as letters in the sequence.
-
-Notice the 6-letter barcode, unique to each sequencing library, in the @ and + headers
-
-[PHRED quality scores are on a log scale](https://gatk.broadinstitute.org/hc/en-us/articles/360035531872-Phred-scaled-quality-scores)
-
-### 2. Assessing data quality with FastQC
+### 1. Assessing data quality with FastQC
 Install FastQC software locally on your desktop: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 1. Login to amazon instance and go to your home directory
 2. Change directory to CREU_RawData_Alignment: ``` cd CREU_RawData_Alignment```
@@ -63,7 +37,7 @@ done
 ```
 To run the script, type ```bash for_loop_fastqc.sh```
 
-### 3. Quality and adapter trimming/filtering with bbduk
+### 2. Quality and adapter trimming/filtering with bbduk
 BBDUK
 Running bbduk
 ```
@@ -84,9 +58,12 @@ mv *clean* clean_output
 ```
 Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
 
-4. Alignment to a reference genome using bbmap
+3. Alignment to a reference genome using bbmap
 
 ```
-for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`; do bbmap.sh t=12  ref=../JS_allchr23.fasta in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk; done
+for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
+do 
+   bbmap.sh t=12  ref=../JS_allchr23.fasta in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
+done
 ```
 
