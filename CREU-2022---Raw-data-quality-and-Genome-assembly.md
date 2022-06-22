@@ -28,7 +28,7 @@ Notice the 6-letter barcode, unique to each sequencing library, in the @ and + h
 ### 2. Assessing data quality with FastQC
 Install FastQC software locally on your desktop: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 1. Login to amazon instance and go to your home directory
-2. Change directory to GenomeAssembly_jun24data: ``` cd GenomeAssembly_jun24data```
+2. Change directory to CREU_RawData_Alignment: ``` cd CREU_RawData_Alignment```
 3. List files using ls command. ```ls -lh``` You should see X number of raw fastq paired end sequencing files and other details regarding the files. 
 4. Assess data quality using the tool fastqc. Use wildcard to assess all fastq files in the current directory.```fastqc *.fastq ```
  But, DON'T do this for lots of files!!!
@@ -50,17 +50,19 @@ First, open a new text file using ```nano for_loop_fastqc.sh```
 In the newly created text file, copy paste the below script and save it using ```Ctrl X -> Y (yes)```
 ```
 ### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
-mkdir ~/GenomeAssembly_jun24data/fastqc_output
+mkdir ~/CREU_RawData_Alignment/fastqc_output
 
 ### use an alias to identify the output dir
-output=~/GenomeAssembly_jun24data/fastqc_output
+output=~/CREU_RawData_Alignment/fastqc_output
 
 ### run the loop
-for file in ~/GenomeAssembly_jun24data/*.fastq
+for file in ~/CREU_RawData_Alignment/*.fastq
 do
 fastqc -f fastq -o ${output} ${file}
 done
 ```
+To run the script, type ```bash for_loop_fastqc.sh```
+
 ### 3. Quality and adapter trimming/filtering with bbduk
 BBDUK
 Running bbduk
@@ -79,9 +81,7 @@ done
 ### Move the cleaned reads to a new dir
 mkdir clean_output
 mv *clean* clean_output
-
-### Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
-
-
-
 ```
+Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
+
+
