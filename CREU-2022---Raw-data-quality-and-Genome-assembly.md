@@ -75,7 +75,7 @@ bbduk.sh in=reads_R1.fq in2=reads_R2.fq  out=clean_R1.fq out2=clean_R2.fq ref=ad
 
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
-   /usr/local/src/bbmap/bbduk.sh -Xmx1g in1=$i\R1.fastq in2=$i\R2.fastq out1=$i\clean_R1.fastq out2=$i\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+   bbduk.sh -Xmx1g in1=$i\R1.fastq in2=$i\R2.fastq out1=$i\clean_R1.fastq out2=$i\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
 done
 
 ### Move the cleaned reads to a new dir
@@ -84,4 +84,9 @@ mv *clean* clean_output
 ```
 Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
 
+4. Alignment to a reference genome using bbmap
+
+```
+for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`; do bbmap.sh t=12  ref=../JS_allchr23.fasta in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk; done
+```
 
