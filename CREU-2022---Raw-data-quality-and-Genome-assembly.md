@@ -43,7 +43,7 @@ BBDUK
 Running bbduk
 ```
 ### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
-bbduk.sh in=reads_R1.fq in2=reads_R2.fq  out=clean_R1.fq out2=clean_R2.fq ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo
+bbduk.sh in=CHN-Yunnan_R1.fq in2=CHN-Yunnan_R2.fq  out=CHN-Yunnan_clean_R1.fq out2=CHN-Yunnan_clean_R2.fq ref=adapters.fa qtrim=rl trimq=10
 ```
 
 ### This is fine for one pair of reads, but what if you want to trim/filter an entire directory of reads? 
@@ -58,15 +58,20 @@ done
 mkdir clean_output
 mv *clean* clean_output
 ```
-Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
+Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads. 
+
+```
+cd clean_output
+fastqc CHN-Yunnan_clean_R1.fastq 
+
 
 ###3. Alignment to a reference genome using bbmap
 ```
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
-   bbmap.sh t=2 ref=../JS_chr1.fa in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
+   bbmap.sh t=2 ref=../JS_chr23.fa in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
 done
 ```
-How much time it took for chr1 vs all 23 chrs?
+
 
 
