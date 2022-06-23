@@ -1,27 +1,28 @@
 ## Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
 ### 1. Assessing data quality with FastQC
-Install FastQC software locally on your desktop: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 1. Login to amazon instance and go to your home directory
 2. Change directory to CREU_RawData_Alignment: ``` cd CREU_RawData_Alignment```
-3. List files using ls command. ```ls -lh``` You should see X number of raw fastq paired end sequencing files and other details regarding the files. 
-4. Assess data quality using the tool fastqc. Use wildcard to assess all fastq files in the current directory.```fastqc *.fastq ```
- But, DON'T do this for lots of files!!!
-   
-5. You should see something similar to below. 
+3. List files using ls command. ```ls -lh``` You should see a list of raw paired end sequencing files ending with .fastq extension. 
+4. Before performing any kind of analysis with the sequencing data, assess the read quality using the tool FastQC.  ```fastqc CHN-Yunnan_R1.fastq ```
+   You should see something similar to below. 
 ```
-Started analysis of JPN-Kagoshima_500k_R1.fastq
-Approx 5% complete for JPN-Kagoshima_500k_R1.fastq
-Approx 10% Started analysis of JPN-Kagoshima_500k_R1.fastq
+Started analysis of CHN-Yunnan_R1.fastq
+Approx 5% complete for CHN-Yunnan_R1.fastq
+Approx 10% Started analysis of CHN-Yunnan_R1.fastq
 ```
-### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file). To open the html file from the terminal, 
+### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file). 
+Download the html to your local desktop using the command scp, to have a look at the results. Open a new terminal window, 
+``` 
+cd /path/to/desktop
+mkdir fastqc_output
+### Command scp (secure copy) <space> your_username@the_amazon_instance:path/of/html/files <space> .(dot, which means copy the files in the current directory)
+scp username@ec2-3-17-144-245.us-east-2.compute.amazonaws.com:~/CREU_RawData_Alignment/fastqc_output/*.html .
 ```
-xdg-open JPN-Kagoshima_500k_R1_fastqc.html
-```
-xdg-open opens a file or URL in the user's preferred application. 
+Provide password. The html files will be downloaded. Now open the directory fastqc_output in your Desktop and click CHN-Yunnan_R1_fastqc.html. 
 
-### To run fastqc for multiple files in the same directory, you can use for loop as below. 
+### Optional: To run fastqc for multiple files in the same directory, you can use for loop as below.
 First, open a new text file using ```nano for_loop_fastqc.sh```
-In the newly created text file, copy paste the below script and save it using ```Ctrl X -> Y (yes)```
+In the newly created text file, copy paste the below script and save it using ```Ctrl X``` followed by typing ```Y ```
 ```
 ### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
 mkdir ~/CREU_RawData_Alignment/fastqc_output
@@ -59,12 +60,13 @@ mv *clean* clean_output
 ```
 Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
 
-3. Alignment to a reference genome using bbmap
-
+###3. Alignment to a reference genome using bbmap
 ```
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
-   bbmap.sh t=12  ref=../JS_allchr23.fasta in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
+   bbmap.sh t=2 ref=../JS_chr1.fa in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
 done
 ```
+How much time it took for chr1 vs all 23 chrs?
+
 
