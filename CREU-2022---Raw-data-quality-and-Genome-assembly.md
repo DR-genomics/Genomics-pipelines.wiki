@@ -10,17 +10,7 @@ Started analysis of CHN-Yunnan_R1.fastq
 Approx 5% complete for CHN-Yunnan_R1.fastq
 Approx 10% Started analysis of CHN-Yunnan_R1.fastq
 ```
-### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file). 
-Download the html to your local desktop using the command scp, to have a look at the results. Open a new terminal window, 
-``` 
-cd /path/to/desktop
-mkdir fastqc_output
-### Command scp (secure copy) <space> your_username@the_amazon_instance:path/of/html/files <space> .(dot, which means copy the files in the current directory)
-scp username@ec2-3-17-144-245.us-east-2.compute.amazonaws.com:~/CREU_RawData_Alignment/fastqc_output/*.html .
-```
-Provide password. The html files will be downloaded. Now open the directory fastqc_output in your Desktop and click CHN-Yunnan_R1_fastqc.html. 
-
-### Optional: To run fastqc for multiple files in the same directory, you can use for loop as below.
+### To run fastqc for multiple files in the same directory, you can use for loop as below.
 First, open a new text file using ```nano for_loop_fastqc.sh```
 In the newly created text file, copy paste the below script and save it using ```Ctrl X``` followed by typing ```Y ```
 ```
@@ -37,6 +27,16 @@ fastqc -f fastq -o ${output} ${file}
 done
 ```
 To run the script, type ```bash for_loop_fastqc.sh```
+
+### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file). 
+Download the html to your local desktop using the command scp, to have a look at the results. Open a new terminal window, 
+``` 
+cd /path/to/desktop
+mkdir fastqc_output
+### Command scp (secure copy) <space> your_username@the_amazon_instance:path/of/html/files <space> .(dot, which means copy the files in the current directory)
+scp username@ec2-3-17-144-245.us-east-2.compute.amazonaws.com:~/CREU_RawData_Alignment/fastqc_output/*.html .
+```
+Provide password. The html files will be downloaded. Now open the directory fastqc_output in your Desktop and click CHN-Yunnan_R1_fastqc.html. 
 
 ### 2. Quality and adapter trimming/filtering with bbduk
 BBDUK
