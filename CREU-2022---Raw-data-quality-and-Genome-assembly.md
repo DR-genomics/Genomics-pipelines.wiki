@@ -23,7 +23,7 @@ output=~/CREU_RawData_Alignment/fastqc_output
 ### run the loop
 for file in ~/CREU_RawData_Alignment/*.fastq
 do
-fastqc -f fastq -o ${output} ${file}
+fastqc -o ${output} ${file}
 done
 ```
 To run the script, type ```bash for_loop_fastqc.sh```
