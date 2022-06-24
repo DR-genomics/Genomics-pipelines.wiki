@@ -1,4 +1,4 @@
-## Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
+### Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
 ### 1. Assessing data quality with FastQC
 1. Login to amazon instance and go to your home directory. Type ```ls```
 2. Change directory to CREU_RawData_Alignment: ``` cd CREU_RawData_Alignment```
@@ -11,12 +11,13 @@
 Started analysis of CHN-Yunnan_R1.fastq
 Approx 5% complete for CHN-Yunnan_R1.fastq
 Approx 10% Started analysis of CHN-Yunnan_R1.fastq
+........
 ```
-### To run fastqc for multiple files in the same directory, you can use for loop as below.
-First, open a new text file using ```nano for_loop_fastqc.sh```
-In the newly created text file, copy paste the below script and save it using ```Ctrl X``` followed by typing ```Y ```
+### To run fastqc for multiple files in the same directory, you can use "for loop" as below.
+Open a new text file using ```nano for_loop_fastqc.sh```
+In the newly created text file, copy paste the below script
 ```
-### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
+### make an output directory for fastqc output within the dir CREU_RawData_Alignment 
 mkdir ~/CREU_RawData_Alignment/fastqc_output
 
 ### use an alias to identify the output dir
@@ -28,6 +29,7 @@ do
 fastqc -o ${output} ${file}
 done
 ```
+Save the script using ```Ctrl X``` followed by typing ```Y ```
 To run the script, type ```bash for_loop_fastqc.sh```
 
 ### Wait until it completes for all fastq files. It will create a few files that you can now view, e.g. with firefox or a web browser (the .html file). 
@@ -41,12 +43,13 @@ scp username@ec2-3-17-144-245.us-east-2.compute.amazonaws.com:~/CREU_RawData_Ali
 ```
 Provide password. The html files will be downloaded. Now open the directory fastqc_output in your Desktop and click CHN-Yunnan_R1_fastqc.html. 
 
-### 2. Quality and adapter trimming/filtering with bbduk
-BBDUK
+### 2. Quality and adapter trimming/filtering with BBtools: bbduk
+BBDuk = "BB" - Author name Brian Bushnell and “Duk” stands for Decontamination Using Kmers. It is capable of quality-trimming and filtering, adapter-trimming, contaminant-filtering via kmer matching, sequence masking, GC-filtering, length filtering, etc.
+
 Running bbduk
 ```
 ### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
-bbduk.sh in=CHN-Yunnan_R1.fastq in2=CHN-Yunnan_R2.fastq  out=CHN-Yunnan_clean_R1.fastq out2=CHN-Yunnan_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+bbduk.sh in=CHN-Yunnan_R1.fastq in2=CHN-Yunnan_R2.fastq  out=CHN-Yunnan_clean_R1.fastq out2=CHN-Yunnan_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=20
 ```
 
 ### This is fine for one pair of reads, but what if you want to trim/filter an entire directory of reads? 
@@ -76,7 +79,7 @@ do
 done
 ```
 ###4. Coverage
-To generate coverage information, use the program pileup.sh of bbtools. It takes sam or bam (sorted or unsorted) as input and calculate the coverage
+To generate coverage information, use the program pileup.sh from bbtools. It takes sam or bam (sorted or unsorted) as input and calculate the coverage
 ```
 pileup.sh CHN-Yunnan_mapped.sam
 ```
