@@ -69,9 +69,10 @@ Now, you can run FastQC again on the cleaned reads to compare with unprocessed r
 ```
 cd clean_output
 fastqc CHN-Yunnan_clean_R1.fastq 
-
+```
 
 ###3. Alignment to a reference genome using bbmap
+BBmap - global aligner for DNA and RNA sequencing reads. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/
 ```
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
