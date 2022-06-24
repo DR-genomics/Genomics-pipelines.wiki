@@ -71,7 +71,8 @@ cd clean_output
 fastqc CHN-Yunnan_clean_R1.fastq 
 ```
 
-###3. Alignment to a reference genome using bbmap
+### 3. Alignment to a reference genome using bbmap.
+
 BBmap - global aligner for DNA and RNA sequencing reads. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/
 ```
 for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
@@ -79,7 +80,8 @@ do
    bbmap.sh t=2 ref=../JS_chr23.fa in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
 done
 ```
-###4. Coverage
+### 4. Coverage
+
 To generate coverage information, use the program pileup.sh from bbtools. It takes sam or bam (sorted or unsorted) as input and calculate the coverage
 ```
 pileup.sh CHN-Yunnan_mapped.sam
