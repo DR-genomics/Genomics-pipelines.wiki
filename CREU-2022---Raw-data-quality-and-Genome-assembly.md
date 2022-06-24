@@ -73,5 +73,6 @@ do
 done
 ```
 
+pileup.sh CHN-Yunnan_mapped.sam
 
 
