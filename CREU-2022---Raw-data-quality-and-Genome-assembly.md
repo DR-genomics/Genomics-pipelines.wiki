@@ -1,9 +1,11 @@
 ## Revised from https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/II.-Illumina-data-quality
 ### 1. Assessing data quality with FastQC
-1. Login to amazon instance and go to your home directory
+1. Login to amazon instance and go to your home directory. Type ```ls```
 2. Change directory to CREU_RawData_Alignment: ``` cd CREU_RawData_Alignment```
 3. List files using ls command. ```ls -lh``` You should see a list of raw paired end sequencing files ending with .fastq extension. 
-4. Before performing any kind of analysis with the sequencing data, assess the read quality using the tool FastQC.  ```fastqc CHN-Yunnan_R1.fastq ```
+4. Lets see the contents of a file: ```less CHN-Yunnan_R1.fastq``` 
+5. To count the number of reads: ```grep -c "@VH00177"  CHN-Yunnan_R1.fastq```
+6. To assess the read quality,  use the tool FastQC.  ```fastqc CHN-Yunnan_R1.fastq ```
    You should see something similar to below. 
 ```
 Started analysis of CHN-Yunnan_R1.fastq
@@ -33,6 +35,7 @@ Download the html to your local desktop using the command scp, to have a look at
 ``` 
 cd /path/to/desktop
 mkdir fastqc_output
+cd fastqc_output
 ### Command scp (secure copy) <space> your_username@the_amazon_instance:path/of/html/files <space> .(dot, which means copy the files in the current directory)
 scp username@ec2-3-17-144-245.us-east-2.compute.amazonaws.com:~/CREU_RawData_Alignment/fastqc_output/*.html .
 ```
@@ -43,15 +46,15 @@ BBDUK
 Running bbduk
 ```
 ### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
-bbduk.sh in=CHN-Yunnan_R1.fq in2=CHN-Yunnan_R2.fq  out=CHN-Yunnan_clean_R1.fq out2=CHN-Yunnan_clean_R2.fq ref=adapters.fa qtrim=rl trimq=10
+bbduk.sh in=CHN-Yunnan_R1.fastq in2=CHN-Yunnan_R2.fastq  out=CHN-Yunnan_clean_R1.fastq out2=CHN-Yunnan_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
 ```
 
 ### This is fine for one pair of reads, but what if you want to trim/filter an entire directory of reads? 
 ### Use a FOR Loop!
 ```
-for i in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
+for file in `ls -1 *R1.fastq | sed 's/R1.fastq//'`
 do 
-   bbduk.sh -Xmx1g in1=$i\R1.fastq in2=$i\R2.fastq out1=$i\clean_R1.fastq out2=$i\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+   bbduk.sh -Xmx1g in=$file\R1.fastq in2=$file\R2.fastq out=$file\clean_R1.fastq out2=$file\clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
 done
 
 ### Move the cleaned reads to a new dir
@@ -72,7 +75,18 @@ do
    bbmap.sh t=2 ref=../JS_chr23.fa in=$i\R1.fastq in2=$i\R2.fastq out=$i\mapped.sam nodisk 
 done
 ```
-
+###4. Coverage
+To generate coverage information, use the program pileup.sh of bbtools. It takes sam or bam (sorted or unsorted) as input and calculate the coverage
+```
 pileup.sh CHN-Yunnan_mapped.sam
+```
+or 
+
+You can use samtools to do the same. 
+```
+samtools flagstat CHN-Yunnan_mapped.sam
+```
+
+Both will report the percentage of reads mapped to the reference genome in addition to other details such as percent of proper pairs mapped, avg coverage, singletons, etc.
 
 
