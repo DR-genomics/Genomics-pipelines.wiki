@@ -35,21 +35,27 @@ Date: May 5, 2022	Transposome - running
 Date: May 9, 2022	Running transposome for 18 more samples, as Craig was doing mapping those to whole genome. 12 samples from his list were already on my previous sample list. 			
 	Running as root, as softlinked to those read files from craig's data folder. 			
 				
-Post run - Stacked bar chart				
-To each accession, modify cluster_log1._annotations_summary file.csv suing below command: This cmd add line # synonymous to cluster# by counting rows from 2nd line and add accesion name to each row and remove unwanted space in the file esp. in front of col 1. 				
+###Post run - Stacked bar chart				
+To each accession, modify cluster_log1._annotations_summary file.csv using below command: This cmd add line # synonymous to cluster# by counting rows from 2nd line and add accesion name to each row and remove unwanted space in the file esp. in front of col 1. 				
 cat cluster_log_1._annotations_summary.tsv | tail -n +2 | nl | awk '{print $0"\t""AL-MAD-1-1"}' | awk 'gsub(/ +/,"")'  > AL-MAD-1-1cluster_log_1._annotations_summary.tsv				
 Add header line: Cluster ReadNum Order   Superfamily     Family  GenomeFraction  Species				
 				
 To do the same for multiple samples at the same time				
-first rename each sample's transposome output dir's by adding a common suffix		find . -maxdepth 1 -type d -exec mv {} {}_te \;		
+first rename each sample's transposome output dir's by adding a common suffix		
+```find . -maxdepth 1 -type d -exec mv {} {}_te \;```
+
 Then to each cluster annotation summary file, add a col with cluster number by counting row# and remove unwanted space. 				
 ```for f in *_te; do (cat $f/1/cluster_log_1._annotations_summary.tsv | tail -n +2 | nl | awk 'gsub(/ +/,"")'  > $f/1/${f}.cluster_log_1._annotations_summary.tsv); done```
+
 Move all edited files to a folder called data analysis			
 ```mv *_te/1/*_te.cluster_log_1._annotations_summary.tsv data_analysis/	```
+
 Include sample name as a new col in each file and concatenate to one file. 
 ```awk '{print FILENAME, $0}' *.tsv >a	```
+
 Then edit the filename column by keeping only the sample name; make sure tab separated and rearrange colmns by keeping file name col as last col instead of first. 			
 ```awk '{ gsub("_te.*", "", $1); print }' a | sed 's/ /        /g' | awk '{print $2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"$1}' > transposome_cluster_may1.tsv```	
+
 Add header: ClusterNo       ReadNum Order   Superfamily     Family  GenomeFraction  Sample_name				
 				
 Date May 15 2022				
